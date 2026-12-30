@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★~韓文40音の無名小站~★ K-pop Y2K 學習日記</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 可愛圓體與韓文字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+TC:wght@400;700;900&family=Silkscreen&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'pixel': ['Silkscreen', 'monospace'],
+                        'korean': ['Jua', 'sans-serif'],
+                        'sans': ['Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        'y2k-pink': '#FF75C3',
+                        'y2k-light-pink': '#FFE5F4',
+                        'y2k-purple': '#C299FF',
+                        'y2k-blue': '#87CEFA',
+                        'y2k-mint': '#98FB98',
+                        'y2k-yellow': '#FFF07C',
+                        'wretch-border': '#FF9CEE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Y2K 格紋背景與復古捲軸 */
+        body {
+            background-color: #FFF0F8;
+            background-image: 
+                linear-gradient(to right, rgba(255, 182, 225, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 182, 225, 0.35) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #4A2B4C;
+            overflow-x: hidden;
+        }
+
+        /* 無名小站復古立體邊框 */
+        .wretch-box {
+            background: rgba(255, 255, 255, 0.92);
+            border: 3px solid #FF85D0;
+            box-shadow: 4px 4px 0px #C299FF;
+            border-radius: 14px;
+        }
+
+        .wretch-box-blue {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #6BC5F8;
+            box-shadow: 4px 4px 0px #FF85D0;
+            border-radius: 14px;
+        }
+
+        /* Y2K 泡泡按鈕 */
+        .y2k-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .y2k-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* 閃爍線上綠燈 */
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.7; }
+        }
+        .online-dot {
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        /* 3D 翻轉卡片效果 */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 18px;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 復古跑馬燈 */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 18s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FFE5F4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #FF85D0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C299FF; }
+    </style>
+</head>
+<body class="min-h-screen p-2 sm:p-4 md:p-6">
+
+    <!-- 主容器 -->
+    <div class="max-w-5xl mx-auto">
+
+        <!-- 頂部瀏覽器風格裝飾條 -->
+        <div class="bg-gradient-to-r from-y2k-pink via-y2k-purple to-y2k-blue rounded-t-2xl px-4 py-2 flex items-center justify-between border-x-4 border-t-4 border-white shadow-md">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-300 border border-white inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-200 border border-white inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-green-300 border border-white inline-block"></span>
+                <span class="text-white font-pixel text-xs sm:text-sm ml-2 tracking-wider">HANGUL_40.EXE</span>
+            </div>
+            <div class="text-white text-xs font-bold flex items-center gap-1.5">
+                <span class="online-dot w-2.5 h-2.5 bg-green-300 rounded-full border border-white inline-block"></span>
+                <span>上線中 (Online)</span>
+            </div>
+        </div>
+
+        <!-- 跑馬燈歡迎詞 -->
+        <div class="bg-white/90 border-x-4 border-white py-1.5 px-3 marquee-container shadow-inner">
+            <span class="marquee-text text-xs sm:text-sm font-bold text-pink-500">
+                ★~(◠‿◕✿) 歡迎光臨【韓文40音の無名小站】! 今日目標：把本命的名字拼出來 ♡ 點擊「40音總覽」開始學習，記得把學會的音打勾喔! ✧*。٩(ˊᗜˋ*)و✧*。
+            </span>
+        </div>
+
+        <!-- 無名小站 Banner 區域 -->
+        <header class="wretch-box mt-3 p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4 relative overflow-hidden">
+            <!-- 裝飾貼紙 -->
+            <div class="hidden sm:block absolute -top-2 -right-2 text-4xl rotate-12 opacity-80 select-none">💿</div>
+            <div class="hidden sm:block absolute bottom-1 left-2 text-2xl -rotate-12 opacity-70 select-none">✨</div>
+
+            <div class="flex items-center gap-4 z-10 w-full md:w-auto">
+                <!-- 使用者大頭貼 (SVG 可愛虛擬頭像) -->
+                <div class="relative shrink-0">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-pink-200 to-purple-200 border-4 border-white shadow-md flex items-center justify-center text-4xl">
+                        🎧
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 bg-green-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-white">
+                        ON
+                    </span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl font-black text-pink-600 tracking-wide">
+                            韓文40音の追星小站
+                        </h1>
+                        <span class="bg-y2k-yellow text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-pink-300">
+                            Ver 2.006
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-purple-700 mt-1 font-medium">
+                        狀態：正在聽 K-pop 努力背 40 音中... 🎵
+                    </p>
+                    <!-- 總進度條 -->
+                    <div class="mt-2 flex items-center gap-2">
+                        <div class="w-36 sm:w-48 h-3 bg-pink-100 rounded-full overflow-hidden border border-pink-300">
+                            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-y2k-pink to-y2k-purple transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                        <span id="global-progress-text" class="text-xs font-bold text-pink-600">0 / 40 已學會</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 導覽頁籤列 (Tabs) -->
+            <nav class="flex flex-wrap justify-center gap-2 z-10 w-full md:w-auto">
+                <button onclick="switchTab('home')" id="tab-home" class="y2k-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-white bg-pink-500 text-white">
+                    🏠 首頁
+                </button>
+                <button onclick="switchTab('overview')" id="tab-overview" class="y2k-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-white bg-white text-pink-600 hover:bg-pink-50">
+                    📊 40音總覽
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="y2k-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-white bg-white text-pink-600 hover:bg-pink-50">
+                    🃏 閃卡測驗
+                </button>
+            </nav>
+        </header>
+
+        <!-- 主要內容區 -->
+        <main class="mt-4">
+
+            <!-- ======================== 1. 首頁 (Home) ======================== -->
+            <section id="view-home" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 左側：無名小站個人檔案欄 -->
+                    <aside class="wretch-box p-4 space-y-4">
+                        <div class="text-center border-b-2 border-dashed border-pink-200 pb-3">
+                            <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                ✦ 站長檔案 Profile ✦
+                            </span>
+                            <div class="flex items-center justify-center gap-1.5 text-sm font-bold text-gray-700 flex-wrap">
+                                <span>暱稱：</span>
+                                <input
+                                    type="text"
+                                    id="profile-nickname-input"
+                                    maxlength="20"
+                                    onchange="saveNickname(this.value)"
+                                    onblur="saveNickname(this.value)"
+                                    aria-label="站長暱稱"
+                                    class="w-36 px-2 py-0.5 text-center text-sm font-bold text-pink-600 bg-pink-50 border-2 border-pink-200 rounded-lg focus:outline-none focus:border-purple-400"
+                                />
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">今日瀏覽人次：<span class="font-pixel text-pink-500">12378</span></p>
+                        </div>
+
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between items-center bg-pink-50 p-2 rounded-lg">
+                                <span class="font-bold text-pink-600">✅ 學會了</span>
+                                <span id="stat-mastered" class="font-black text-pink-600">0 個</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-purple-50 p-2 rounded-lg">
+                                <span class="font-bold text-purple-600">💦 還不熟</span>
+                                <span id="stat-unfamiliar" class="font-black text-purple-600">40 個</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-xs text-amber-800 leading-relaxed">
+                            <strong>💡 追星學習小撇步：</strong><br>
+                            點擊「40音總覽」查看所有子母音表，先從 <strong>基本母音</strong> 開始，搭配韓綜常聽到的「대박(大發)」、「오빠(歐巴)」來記最快喔！
+                        </div>
+
+                        <button onclick="showResetConfirm()" class="w-full py-1.5 text-xs text-gray-400 hover:text-pink-500 underline transition">
+                            重置所有學習紀錄
+                        </button>
+                    </aside>
+
+                    <!-- 右側：功能快速入口 -->
+                    <div class="md:col-span-2 wretch-box-blue p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-blue-600 flex items-center gap-2">
+                                <span>🎀</span> 選擇你的學習專區
+                            </h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                零基礎也能像看綜藝節目一樣無痛上手韓文 40 音！
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- 卡片 1 -->
+                            <button onclick="switchTab('overview')" class="y2k-btn text-left bg-gradient-to-b from-pink-100 to-pink-200 border-2 border-white rounded-2xl p-4 hover:brightness-105">
+                                <div class="text-3xl mb-2">📊</div>
+                                <h3 class="font-black text-pink-700 text-base">1. 40音總覽</h3>
+                                <p class="text-xs text-pink-600 mt-1 leading-relaxed">
+                                    表格式一覽所有子音與母音，點擊立刻跳轉發音教學！
+                                </p>
+                            </button>
+                            <!-- 卡片 2 -->
+                            <button onclick="openUnfamiliarReview()" class="y2k-btn text-left bg-gradient-to-b from-purple-100 to-fuchsia-200 border-2 border-white rounded-2xl p-4 hover:brightness-105">
+                                <div class="text-3xl mb-2">💦</div>
+                                <h3 class="font-black text-purple-700 text-base">2. 複習不熟的字母</h3>
+                                <p class="text-xs text-purple-600 mt-1 leading-relaxed">
+                                    一鍵進入「還不熟的」閃卡測驗，集中火力攻克弱點！
+                                </p>
+                            </button>
+                            <!-- 卡片 3 -->
+                            <button onclick="switchTab('quiz')" class="y2k-btn text-left bg-gradient-to-b from-blue-100 to-cyan-200 border-2 border-white rounded-2xl p-4 hover:brightness-105">
+                                <div class="text-3xl mb-2">🃏</div>
+                                <h3 class="font-black text-blue-700 text-base">3. 閃卡測驗</h3>
+                                <p class="text-xs text-blue-600 mt-1 leading-relaxed">
+                                    3 種模式自選題數，翻卡自評、錯題自動重考直到全對！
+                                </p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================== 2. 40音總覽 (Overview) ======================== -->
+            <section id="view-overview" class="hidden space-y-4">
+                <div class="wretch-box p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-dashed border-pink-200 pb-3 mb-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-pink-600">📊 韓文 40 音總覽表</h2>
+                            <p class="text-xs text-gray-500">點擊任意字母即可跳轉到該發音的學習頁面（<span class="text-green-600 font-bold">綠色打勾</span>＝學會了）</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold">✓ 學會了</span>
+                            <span class="inline-flex items-center gap-1 bg-purple-100 text-purple-700 px-2 py-1 rounded-full font-bold">? 還不熟</span>
+                        </div>
+                    </div>
+
+                    <!-- 分類表格容器 (由 JS 動態渲染) -->
+                    <div id="overview-tables" class="space-y-6"></div>
+                </div>
+            </section>
+
+            <!-- ======================== 3. 學習頁面 (Learn) ======================== -->
+            <section id="view-learn" class="hidden">
+                <div class="wretch-box p-4 sm:p-6 max-w-2xl mx-auto">
+                    <!-- 頂部返回與狀態 -->
+                    <div class="flex items-center justify-between mb-4">
+                        <button onclick="switchTab('overview')" class="y2k-btn bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-xl border border-pink-300">
+                            ← 返回40音總覽
+                        </button>
+                        <span id="learn-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700">
+                            目前狀態：還不熟
+                        </span>
+                    </div>
+
+                    <!-- 字母大卡片 -->
+                    <div class="bg-gradient-to-br from-pink-50 via-white to-purple-50 border-2 border-pink-300 rounded-2xl p-6 text-center shadow-inner relative">
+                        <span id="learn-category" class="absolute top-3 left-3 text-[11px] font-bold bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full">
+                            基本母音
+                        </span>
+
+                        <div id="learn-char" class="font-korean text-7xl sm:text-8xl text-pink-600 drop-shadow-sm my-2">
+                            ㅏ
+                        </div>
+
+                        <!-- 聽發音按鈕 -->
+                        <div class="my-2">
+                            <button onclick="speakCurrentChar()" class="y2k-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-y2k-blue to-y2k-purple text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full border-2 border-white shadow-sm hover:brightness-105">
+                                <span>🔊</span> 聽發音
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3 mt-3">
+                            <div class="bg-white border-2 border-purple-200 rounded-xl px-4 py-2 shadow-sm">
+                                <div class="text-[10px] text-purple-400 font-bold uppercase">羅馬拼音</div>
+                                <div id="learn-roman" class="text-lg font-black text-purple-700">a</div>
+                            </div>
+                            <div class="bg-white border-2 border-pink-200 rounded-xl px-4 py-2 shadow-sm">
+                                <div class="text-[10px] text-pink-400 font-bold uppercase">中文注音參考</div>
+                                <div id="learn-zhuyin" class="text-lg font-black text-pink-600">ㄚ</div>
+                            </div>
+                        </div>
+
+                        <p id="learn-tip" class="text-xs sm:text-sm text-gray-600 mt-4 bg-yellow-50/90 border border-yellow-200 rounded-xl px-3 py-2 inline-block">
+                            嘴巴自然張大，發出類似中文「啊(ㄚ)」的聲音。
+                        </p>
+                    </div>
+
+                    <!-- K-pop 與韓綜常用詞彙 -->
+                    <div class="mt-5">
+                        <h3 class="text-sm sm:text-base font-black text-purple-700 mb-3 flex items-center gap-1.5">
+                            <span>🎤</span> 韓綜 / K-pop 常用短詞彙
+                        </h3>
+                        <div id="learn-words" class="space-y-2.5">
+                            <!-- 由 JS 動態生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 學會了 / 還不熟 功能鍵 -->
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button onclick="markCurrentChar('mastered')" class="y2k-btn bg-gradient-to-r from-green-400 to-emerald-400 text-white font-black py-3 rounded-2xl border-2 border-white text-sm sm:text-base flex items-center justify-center gap-1.5">
+                            <span>✅</span> 學會了
+                        </button>
+                        <button onclick="markCurrentChar('unfamiliar')" class="y2k-btn bg-gradient-to-r from-pink-400 to-purple-400 text-white font-black py-3 rounded-2xl border-2 border-white text-sm sm:text-base flex items-center justify-center gap-1.5">
+                            <span>💦</span> 還不熟
+                        </button>
+                    </div>
+
+                    <!-- 上一個 / 下一個 導覽 -->
+                    <div class="mt-4 flex items-center justify-between pt-4 border-t border-pink-100">
+                        <button onclick="navigateChar(-1)" class="text-xs sm:text-sm font-bold text-pink-500 hover:text-pink-700 px-2 py-1">
+                            ◀ 上一個音
+                        </button>
+                        <span id="learn-index-text" class="text-xs text-gray-400 font-bold">1 / 40</span>
+                        <button onclick="navigateChar(1)" class="text-xs sm:text-sm font-bold text-pink-500 hover:text-pink-700 px-2 py-1">
+                            下一個音 ▶
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================== 4. 測驗頁面 (Quiz) ======================== -->
+            <section id="view-quiz" class="hidden">
+                <!-- 4A. 測驗設定畫面 -->
+                <div id="quiz-setup" class="wretch-box-blue p-5 sm:p-6 max-w-xl mx-auto space-y-5">
+                    <div class="text-center">
+                        <h2 class="text-xl font-black text-blue-600">🃏 閃卡大測驗設定</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">先選擇測驗模式，再設定想挑戰的題數吧！</p>
+                    </div>
+
+                    <!-- 步驟 1：選擇模式 -->
+                    <div class="space-y-2.5">
+                        <label class="text-xs font-bold text-purple-700 block">Step 1. 挑選測驗模式</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <button onclick="selectQuizMode('unfamiliar')" id="mode-unfamiliar" class="quiz-mode-btn text-left p-3 rounded-xl border-2 border-purple-300 bg-white hover:bg-purple-50 transition flex items-center justify-between">
+                                <div>
+                                    <div class="font-black text-purple-700 text-sm">💦 從「還不熟的」隨機測驗</div>
+                                    <div class="text-xs text-gray-500">加強弱點，把不熟的音全部攻克！</div>
+                                </div>
+                                <span id="mode-count-unfamiliar" class="text-xs font-bold bg-purple-100 text-purple-700 px-2 py-1 rounded-full">0 題可用</span>
+                            </button>
+
+                            <button onclick="selectQuizMode('mastered')" id="mode-mastered" class="quiz-mode-btn text-left p-3 rounded-xl border-2 border-green-300 bg-white hover:bg-green-50 transition flex items-center justify-between">
+                                <div>
+                                    <div class="font-black text-green-700 text-sm">✅ 從「學會了」複習發音</div>
+                                    <div class="text-xs text-gray-500">溫故知新，確認自己真的記住了！</div>
+                                </div>
+                                <span id="mode-count-mastered" class="text-xs font-bold bg-green-100 text-green-700 px-2 py-1 rounded-full">0 題可用</span>
+                            </button>
+
+                            <button onclick="selectQuizMode('all')" id="mode-all" class="quiz-mode-btn text-left p-3 rounded-xl border-2 border-pink-400 bg-pink-50 transition flex items-center justify-between">
+                                <div>
+                                    <div class="font-black text-pink-600 text-sm">🎲 全部打亂隨機出題</div>
+                                    <div class="text-xs text-gray-500">從全部 40 個子母音中隨機抽考！</div>
+                                </div>
+                                <span class="text-xs font-bold bg-pink-100 text-pink-600 px-2 py-1 rounded-full">40 題可用</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 步驟 2：設定題數 -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-purple-700 block">Step 2. 設定測驗題數</label>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="quiz-count-input" min="1" max="40" value="5" class="w-24 text-center font-black text-lg text-pink-600 border-2 border-pink-300 rounded-xl py-2 focus:outline-none focus:border-purple-400">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setQuizCount(5)" class="bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-lg">5題</button>
+                                <button onclick="setQuizCount(10)" class="bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-lg">10題</button>
+                                <button onclick="setQuizCount(20)" class="bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-lg">20題</button>
+                                <button onclick="setQuizCount(40)" class="bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold px-3 py-1.5 rounded-lg">全部</button>
+                            </div>
+                        </div>
+                        <p id="quiz-setup-error" class="text-xs text-red-500 font-bold hidden"></p>
+                    </div>
+
+                    <button onclick="startQuiz()" class="y2k-btn w-full bg-gradient-to-r from-y2k-pink via-y2k-purple to-y2k-blue text-white font-black text-base py-3 rounded-2xl border-2 border-white shadow-md">
+                        🚀 開始閃卡測驗！
+                    </button>
+                </div>
+
+                <!-- 4B. 閃卡作答區 -->
+                <div id="quiz-active" class="hidden max-w-md mx-auto space-y-4">
+                    <!-- 進度與計時器 -->
+                    <div class="wretch-box px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold">
+                        <span class="text-pink-600">已完成：<span id="quiz-done-count">0</span> / <span id="quiz-total-count">5</span></span>
+                        <span class="text-purple-600">待答隊列：<span id="quiz-queue-count">5</span> 張</span>
+                        <span class="text-blue-600 font-pixel">⏱ <span id="quiz-timer">00:00</span></span>
+                    </div>
+
+                    <!-- 閃卡 (點擊翻面) -->
+                    <div class="perspective h-80 sm:h-96 cursor-pointer" onclick="flipFlashcard()">
+                        <div id="flashcard-inner" class="flashcard-inner">
+                            <!-- 正面：只顯示韓文字母和常見詞彙 -->
+                            <div class="flashcard-face bg-white border-4 border-pink-400 shadow-lg flex flex-col items-center justify-center p-6 text-center">
+                                <span class="text-xs font-bold text-pink-400 bg-pink-50 px-3 py-1 rounded-full mb-2">
+                                    👆 點擊卡片翻看解答
+                                </span>
+                                <div id="fc-front-char" class="font-korean text-8xl text-pink-600 my-2">
+                                    ㅏ
+                                </div>
+                                <div class="mt-3 bg-purple-50 border border-purple-200 rounded-xl px-4 py-2 w-full">
+                                    <div class="text-[11px] font-bold text-purple-400">常見詞彙提示</div>
+                                    <div id="fc-front-word" class="font-korean text-2xl text-purple-700 mt-0.5">
+                                        안녕
+                                    </div>
+                                    <div id="fc-front-meaning" class="text-xs text-gray-500">你好 / 再見</div>
+                                </div>
+                            </div>
+
+                            <!-- 背面：顯示注音、羅馬拼音 -->
+                            <div class="flashcard-face flashcard-back bg-gradient-to-br from-purple-50 to-blue-50 border-4 border-blue-400 shadow-lg flex flex-col items-center justify-center p-6 text-center">
+                                <span class="text-xs font-bold text-blue-500 bg-white px-3 py-1 rounded-full mb-3 border border-blue-200">
+                                    ✨ 正確發音解答
+                                </span>
+                                <div id="fc-back-char" class="font-korean text-5xl text-gray-700 mb-2">
+                                    ㅏ
+                                </div>
+                                <div class="mb-3">
+                                    <button type="button" onclick="event.stopPropagation(); speakCurrentQuizChar();" class="y2k-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-y2k-blue to-y2k-purple text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full border-2 border-white shadow-sm hover:brightness-105">
+                                        <span>🔊</span> 聽發音
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 w-full">
+                                    <div class="bg-white border-2 border-purple-200 rounded-xl p-3">
+                                        <div class="text-[10px] font-bold text-purple-400">羅馬拼音</div>
+                                        <div id="fc-back-roman" class="text-2xl font-black text-purple-700">a</div>
+                                    </div>
+                                    <div class="bg-white border-2 border-pink-200 rounded-xl p-3">
+                                        <div class="text-[10px] font-bold text-pink-400">中文注音參考</div>
+                                        <div id="fc-back-zhuyin" class="text-2xl font-black text-pink-600">ㄚ</div>
+                                    </div>
+                                </div>
+                                <p id="fc-back-tip" class="text-xs text-gray-600 mt-4 leading-relaxed">
+                                    發出類似中文「啊(ㄚ)」的聲音。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 答對 / 答錯 按鈕 (翻面後或隨時可點) -->
+                    <div id="quiz-answer-btns" class="grid grid-cols-2 gap-3">
+                        <button onclick="answerFlashcard(false)" class="y2k-btn bg-gradient-to-r from-rose-400 to-pink-500 text-white font-black py-3 rounded-2xl border-2 border-white text-sm sm:text-base">
+                            ❌ 答錯了 (稍後再考)
+                        </button>
+                        <button onclick="answerFlashcard(true)" class="y2k-btn bg-gradient-to-r from-green-400 to-emerald-500 text-white font-black py-3 rounded-2xl border-2 border-white text-sm sm:text-base">
+                            ⭕ 答對了！
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="quitQuiz()" class="text-xs text-gray-400 hover:text-pink-500 underline">
+                            中途結束測驗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4C. 測驗結果畫面 -->
+                <div id="quiz-result" class="hidden wretch-box p-5 sm:p-6 max-w-2xl mx-auto text-center space-y-5">
+                    <div class="text-5xl">🎉</div>
+                    <div>
+                        <h2 class="text-2xl font-black text-pink-600">測驗大成功！辛苦啦！</h2>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1">所有的閃卡都已經被你成功攻克囉～</p>
+                    </div>
+
+                    <!-- 統計數字 -->
+                    <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
+                            <div class="text-xs text-pink-400 font-bold">本次完成題數</div>
+                            <div id="res-total-count" class="text-2xl font-black text-pink-600">5 題</div>
+                        </div>
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
+                            <div class="text-xs text-blue-400 font-bold">總共花費時間</div>
+                            <div id="res-time" class="text-2xl font-black text-blue-600">00:32</div>
+                        </div>
+                    </div>
+
+                    <!-- 本次測驗字母一覽 -->
+                    <div class="text-left">
+                        <h3 class="text-sm font-black text-purple-700 mb-2">📋 本次測驗字母一覽：</h3>
+                        <div id="res-chars-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                            <!-- 由 JS 生成 -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetQuizToSetup()" class="y2k-btn bg-pink-500 text-white font-bold px-5 py-2.5 rounded-xl border-2 border-white text-sm">
+                            🔄 再測驗一次
+                        </button>
+                        <button onclick="switchTab('overview')" class="y2k-btn bg-purple-100 text-purple-700 font-bold px-5 py-2.5 rounded-xl border-2 border-purple-200 text-sm">
+                            📊 回40音總覽
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 頁尾 -->
+        <footer class="mt-6 text-center text-[11px] text-purple-400 font-medium pb-4">
+            ♥ Made with Y2K & K-pop Love ♥ 學習進度會自動儲存在你的瀏覽器中喔！
+        </footer>
+    </div>
+
+    <!-- 自訂提示訊息框 (取代 alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="wretch-box p-5 max-w-xs w-full text-center space-y-4">
+            <div id="modal-icon" class="text-3xl">💖</div>
+            <p id="modal-message" class="text-sm font-bold text-gray-700 leading-relaxed"></p>
+            <div id="modal-buttons" class="flex justify-center gap-2">
+                <button onclick="closeModal()" class="y2k-btn bg-pink-500 text-white text-xs font-bold px-5 py-2 rounded-xl border border-white">
+                    知道了！
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        /**
+         * 韓文 40 音完整資料庫
+         * 包含：基本母音(10)、複合母音(11)、基本子音(14)、雙子音(5)
+         */
+        const HANGUL_DATA = [
+            // --- 基本母音 (10) ---
+            { char: 'ㅏ', type: '基本母音', roman: 'a', zhuyin: 'ㄚ', tip: '嘴巴自然張大，發出類似中文「啊(ㄚ)」的聲音。', words: [{ k: '아이돌', r: 'a-i-dol', m: '偶像 (Idol)' }, { k: '사랑해', r: 'sa-rang-hae', m: '我愛你' }, { k: '아싸', r: 'a-ssa', m: '太棒了！(韓綜常用)' }] },
+            { char: 'ㅑ', type: '基本母音', roman: 'ya', zhuyin: 'ㄧㄚ', tip: '由「ㄧ」快速滑到「ㄚ」，類似中文「呀」。', words: [{ k: '야!', r: 'ya!', m: '喂！/ 呀！(韓劇超常喊)' }, { k: '야구', r: 'ya-gu', m: '棒球' }] },
+            { char: 'ㅓ', type: '基本母音', roman: 'eo', zhuyin: 'ㄛ', tip: '嘴巴放鬆微張成圓形，比「ㅗ」開口大一點。', words: [{ k: '언니', r: 'eon-ni', m: '姊姊 (女生喊)' }, { k: '어머', r: 'eo-meo', m: '天啊！(韓綜驚訝詞)' }, { k: '어서 와', r: 'eo-seo wa', m: '歡迎光臨' }] },
+            { char: 'ㅕ', type: '基本母音', roman: 'yeo', zhuyin: 'ㄧㄛ', tip: '由「ㄧ」快速滑到「ㄛ」。', words: [{ k: '여보', r: 'yeo-bo', m: '親愛的 / 老公老婆' }, { k: '여러분', r: 'yeo-reo-bun', m: '各位！大家好！' }] },
+            { char: 'ㅗ', type: '基本母音', roman: 'o', zhuyin: 'ㄛ(嘟嘴)', tip: '嘴唇嘟成小圓形，聲音較圓潤集中。', words: [{ k: '오빠', r: 'o-ppa', m: '歐巴 (哥哥)' }, { k: '오늘', r: 'o-neul', m: '今天' }] },
+            { char: 'ㅛ', type: '基本母音', roman: 'yo', zhuyin: 'ㄧㄛ(嘟嘴)', tip: '由「ㄧ」滑到嘟嘴的「ㄛ」，像中文「優」。', words: [{ k: '요리', r: 'yo-ri', m: '料理' }, { k: '안녕히 가세요', r: 'an-nyeong-hi ga-se-yo', m: '慢走 (敬語句尾)' }] },
+            { char: 'ㅜ', type: '基本母音', roman: 'u', zhuyin: 'ㄨ', tip: '嘴唇向前嘟起，發出「屋(ㄨ)」的音。', words: [{ k: '우리', r: 'u-ri', m: '我們 (우리 오빠 我們歐巴)' }, { k: '우유', r: 'u-yu', m: '牛奶' }] },
+            { char: 'ㅠ', type: '基本母音', roman: 'yu', zhuyin: 'ㄧㄨ', tip: '像哭哭的臉ㅠㅠ，發音類似「優(ㄧㄨ)」。', words: [{ k: 'ㅠㅠ', r: 'yu-yu', m: '哭哭 (常用表情符號)' }, { k: '뉴스', r: 'nyu-seu', m: '新聞' }] },
+            { char: 'ㅡ', type: '基本母音', roman: 'eu', zhuyin: 'ㄜ(扁嘴)', tip: '嘴角向兩邊拉開，像在微笑露齒一樣發出「呃」。', words: [{ k: '음악', r: 'eu-mak', m: '音樂 (打歌節目常見)' }, { k: '으악', r: 'eu-ak', m: '哇啊！(韓綜嚇到)' }] },
+            { char: 'ㅣ', type: '基本母音', roman: 'i', zhuyin: 'ㄧ', tip: '就像中文的「一(ㄧ)」一樣簡單。', words: [{ k: '이모', r: 'i-mo', m: '阿姨 (餐廳常喊)' }, { k: '이름', r: 'i-reum', m: '名字' }] },
+
+            // --- 複合母音 (11) ---
+            { char: 'ㅐ', type: '複合母音', roman: 'ae', zhuyin: 'ㄝ(開口較大)', tip: '現代韓文裡與「ㅔ」發音幾乎相同，類似「ㄝ」。', words: [{ k: '애교', r: 'ae-gyo', m: '撒嬌 (愛豆必備技能)' }, { k: '내 거', r: 'nae geo', m: '我的！' }] },
+            { char: 'ㅒ', type: '複合母音', roman: 'yae', zhuyin: 'ㄧㄝ', tip: '「ㄧ」加上「ㄝ」的合音。', words: [{ k: '얘기', r: 'yae-gi', m: '聊天 / 故事' }, { k: '얘야', r: 'yae-ya', m: '孩子啊' }] },
+            { char: 'ㅔ', type: '複合母音', roman: 'e', zhuyin: 'ㄝ', tip: '嘴巴自然微張，類似中文「ㄝ」。', words: [{ k: '네', r: 'ne', m: '是 / 好的' }, { k: '게임', r: 'ge-im', m: '遊戲 (韓綜必玩)' }] },
+            { char: 'ㅖ', type: '複合母音', roman: 'ye', zhuyin: 'ㄧㄝ', tip: '與「ㅒ」幾乎同音，發「耶(ㄧㄝ)」。', words: [{ k: '예뻐요', r: 'ye-ppeo-yo', m: '好漂亮！' }, { k: '예능', r: 'ye-neung', m: '綜藝節目' }] },
+            { char: 'ㅘ', type: '複合母音', roman: 'wa', zhuyin: 'ㄨㄚ', tip: '由「ㅗ(u/o)」快速滑到「ㅏ(a)」，像中文「哇」。', words: [{ k: '와!', r: 'wa!', m: '哇！(感嘆詞)' }, { k: '화이팅', r: 'hwa-i-ting', m: '加油！(Fighting)' }] },
+            { char: 'ㅙ', type: '複合母音', roman: 'wae', zhuyin: 'ㄨㄝ', tip: '發音接近英文的 where 前半部。', words: [{ k: '왜?', r: 'wae?', m: '為什麼？' }, { k: '왜 그래?', r: 'wae geu-rae?', m: '怎麼了？' }] },
+            { char: 'ㅚ', type: '複合母音', roman: 'oe', zhuyin: 'ㄨㄝ', tip: '現代韓語中常發作「ㄨㄝ」。', words: [{ k: '외모', r: 'oe-mo', m: '外貌 (顏值)' }, { k: '최고', r: 'choe-go', m: '最棒！最高！' }] },
+            { char: 'ㅝ', type: '複合母音', roman: 'wo', zhuyin: 'ㄨㄛ', tip: '「ㄨ」滑到「ㄛ」，像中文「喔」。', words: [{ k: '뭐?', r: 'mwo?', m: '什麼？(韓劇必聽)' }, { k: '고마워', r: 'go-ma-wo', m: '謝謝你 (平語)' }] },
+            { char: 'ㅞ', type: '複合母音', roman: 'we', zhuyin: 'ㄨㄝ', tip: '與「ㅙ、ㅚ」現代發音非常相近。', words: [{ k: '웨딩', r: 'we-ding', m: '婚禮 (Wedding)' }, { k: '스웨터', r: 'seu-we-teo', m: '毛衣' }] },
+            { char: 'ㅟ', type: '複合母音', roman: 'wi', zhuyin: 'ㄨㄧ', tip: '像中文的「威(ㄨㄧ)」。', words: [{ k: '귀여워', r: 'gwi-yeo-wo', m: '好可愛！' }, { k: '위', r: 'wi', m: '上面 / 胃' }] },
+            { char: 'ㅢ', type: '複合母音', roman: 'ui', zhuyin: 'ㄜㄧ', tip: '在字首發「ㅡ+ㅣ」，在「의」當助詞時常唸「ㄝ」。', words: [{ k: '의자', r: 'ui-ja', m: '椅子' }, { k: '의사', r: 'ui-sa', m: '醫生' }] },
+
+            // --- 基本子音 (14) ---
+            { char: 'ㄱ', type: '基本子音', roman: 'g / k', zhuyin: 'ㄍ / ㄎ', tip: '字首較輕略帶氣音(ㄎ/g)，字中不送氣(ㄍ)。', words: [{ k: '가요', r: 'ga-yo', m: '歌謠 (如歌謠大戰)' }, { k: '김치', r: 'gim-chi', m: '泡菜' }] },
+            { char: 'ㄴ', type: '基本子音', roman: 'n', zhuyin: 'ㄋ', tip: '舌尖頂住上齒齦，鼻音「ㄋ」。', words: [{ k: '누나', r: 'nu-na', m: '姊姊 (男生喊)' }, { k: '노래', r: 'no-rae', m: '歌曲' }] },
+            { char: 'ㄷ', type: '基本子音', roman: 'd / t', zhuyin: 'ㄉ / ㄊ', tip: '字首稍微柔和帶點「ㄊ」，字中唸「ㄉ」。', words: [{ k: '대박', r: 'dae-bak', m: '大發！(太厲害了)' }, { k: '댄스', r: 'daen-seu', m: '舞蹈 (Dance)' }] },
+            { char: 'ㄹ', type: '基本子音', roman: 'r / l', zhuyin: 'ㄌ', tip: '輕彈舌尖，發音介於英文 r 與 l 之間。', words: [{ k: '라면', r: 'ra-myeon', m: '拉麵' }, { k: '리더', r: 'ri-deo', m: '隊長 (Leader)' }] },
+            { char: 'ㅁ', type: '基本子音', roman: 'm', zhuyin: 'ㄇ', tip: '雙唇緊閉發出鼻音「ㄇ」。', words: [{ k: '막내', r: 'mak-nae', m: '忙內 (團內老么)' }, { k: '무대', r: 'mu-dae', m: '舞台' }] },
+            { char: 'ㅂ', type: '基本子音', roman: 'b / p', zhuyin: 'ㄅ / ㄆ', tip: '字首略帶氣音，字中唸清楚的「ㄅ」。', words: [{ k: '바보', r: 'ba-bo', m: '傻瓜' }, { k: '밥', r: 'bap', m: '飯 (吃飯了嗎?)' }] },
+            { char: 'ㅅ', type: '基本子音', roman: 's', zhuyin: 'ㄙ (遇i變ㄒ)', tip: '遇到「ㅣ、ㅑ、ㅕ、ㅛ、ㅠ」會唸成類似「ㄒ」。', words: [{ k: '사랑', r: 'sa-rang', m: '愛' }, { k: '시청', r: 'si-cheong', m: '收看 / 市政府' }] },
+            { char: 'ㅇ', type: '基本子音', roman: 'ng (字首不發音)', zhuyin: '無聲 / ㄥ', tip: '放字首不發音(只是佔位符)，放字尾發鼻音「ㄥ」。', words: [{ k: '안녕', r: 'an-nyeong', m: '你好 / 安妞' }, { k: '응원', r: 'eung-won', m: '應援 (K-pop必學)' }] },
+            { char: 'ㅈ', type: '基本子音', roman: 'j / ch', zhuyin: 'ㄐ / ㄑ', tip: '發音柔和，字首略輕，字中類似「ㄐ」。', words: [{ k: '진짜', r: 'jin-jja', m: '真的嗎？' }, { k: '좋아해', r: 'jo-a-hae', m: '喜歡你' }] },
+            { char: 'ㅊ', type: '基本子音', roman: 'ch', zhuyin: 'ㄑ (送氣)', tip: '比「ㅈ」多送一口氣，發出強烈的「ㄑ」。', words: [{ k: '친구', r: 'chin-gu', m: '朋友' }, { k: '축하해', r: 'chuk-ha-hae', m: '恭喜你！' }] },
+            { char: 'ㅋ', type: '基本子音', roman: 'k', zhuyin: 'ㄎ (送氣)', tip: '強送氣音，像中文的「ㄎ」。', words: [{ k: 'ㅋㅋㅋ', r: 'k-k-k', m: '哈哈哈 (笑聲)' }, { k: '컴백', r: 'keom-baek', m: '回歸 (Comeback)' }] },
+            { char: 'ㅌ', type: '基本子音', roman: 't', zhuyin: 'ㄊ (送氣)', tip: '強送氣音，像中文的「ㄊ」。', words: [{ k: '티켓', r: 'ti-ket', m: '門票 (搶票!)' }, { k: '투표', r: 'tu-pyo', m: '投票' }] },
+            { char: 'ㅍ', type: '基本子音', roman: 'p', zhuyin: 'ㄆ (送氣)', tip: '雙唇噴氣，像中文的「ㄆ」。', words: [{ k: '팬', r: 'paen', m: '粉絲 (Fan)' }, { k: '포토카드', r: 'po-to-ka-deu', m: '小卡 (Photo card)' }] },
+            { char: 'ㅎ', type: '基本子音', roman: 'h', zhuyin: 'ㄏ', tip: '喉嚨自然送氣，類似中文的「ㄏ」。', words: [{ k: 'ㅎㅎㅎ', r: 'h-h-h', m: '呵呵呵 (溫柔笑)' }, { k: '한국', r: 'han-guk', m: '韓國' }] },
+
+            // --- 雙子音 (5) ---
+            { char: 'ㄲ', type: '雙子音', roman: 'kk', zhuyin: 'ㄍ(緊音)', tip: '喉嚨用力憋住再彈出，不送氣、聲音尖銳有力。', words: [{ k: '까만색', r: 'kka-man-saek', m: '黑色' }, { k: '꼬마', r: 'kko-ma', m: '小鬼 / 小朋友' }] },
+            { char: 'ㄸ', type: '雙子音', roman: 'tt', zhuyin: 'ㄉ(緊音)', tip: '不送氣、用力發出短促有力的「ㄉ」。', words: [{ k: '딸기', r: 'ttal-gi', m: '草莓' }, { k: '똑같아', r: 'ttok-ga-ta', m: '一模一樣' }] },
+            { char: 'ㅃ', type: '雙子音', roman: 'pp', zhuyin: 'ㄅ(緊音)', tip: '雙唇緊閉用力彈開，發出有力道的「ㄅ」。', words: [{ k: '빨리', r: 'ppal-li', m: '快點！' }, { k: '빵', r: 'ppang', m: '麵包' }] },
+            { char: 'ㅆ', type: '雙子音', roman: 'ss', zhuyin: 'ㄙ(緊音)', tip: '氣流較強但短促的「ㄙ」。', words: [{ k: '싸인', r: 'ssa-in', m: '簽名 (簽售會!)' }, { k: '쓰기', r: 'sseu-gi', m: '寫作' }] },
+            { char: 'ㅉ', type: '雙子音', roman: 'jj', zhuyin: 'ㄐ(緊音)', tip: '用力短促地發出「ㄐ」。', words: [{ k: '짱!', r: 'jjang!', m: '超讚！(太強了)' }, { k: '짜증나', r: 'jja-jeung-na', m: '好煩喔！' }] }
+        ];
+
+        // 狀態管理
+        const STORAGE_KEY = 'hangul_y2k_mastered_v1';
+        const NICKNAME_KEY = 'hangul_y2k_nickname_v1';
+        let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+        let currentCharIndex = 0;
+
+        // 字母實際發音對照（避免 TTS 念成「기역/니은」等字母名稱）
+        const CHAR_SOUND_MAP = {
+            'ㄱ': '그', 'ㄴ': '느', 'ㄷ': '드', 'ㄹ': '르', 'ㅁ': '므',
+            'ㅂ': '브', 'ㅅ': '스', 'ㅇ': '응', 'ㅈ': '즈', 'ㅊ': '츠',
+            'ㅋ': '크', 'ㅌ': '트', 'ㅍ': '프', 'ㅎ': '흐',
+            'ㄲ': '끄', 'ㄸ': '뜨', 'ㅃ': '쁘', 'ㅆ': '쓰', 'ㅉ': '쯔'
+        };
+
+        function getCharPronunciationText(char) {
+            return CHAR_SOUND_MAP[char] || char;
+        }
+
+        // 測驗狀態
+        let quizMode = 'all';
+        let quizQueue = [];
+        let quizTotalCount = 5;
+        let quizCompletedSet = new Set();
+        let quizTestedSet = new Set();
+        let quizTimerInterval = null;
+        let quizSeconds = 0;
+        let isCardFlipped = false;
+
+        // 暱稱管理
+        function loadNickname() {
+            const input = document.getElementById('profile-nickname-input');
+            if (!input) return;
+            input.value = localStorage.getItem(NICKNAME_KEY) || '追星小公主';
+        }
+
+        function saveNickname(val) {
+            const trimmed = (val || '').trim() || '追星小公主';
+            localStorage.setItem(NICKNAME_KEY, trimmed);
+            const input = document.getElementById('profile-nickname-input');
+            if (input) input.value = trimmed;
+        }
+
+        // 頁籤切換
+        function switchTab(tab) {
+            ['home', 'overview', 'learn', 'quiz'].forEach(t => {
+                const sec = document.getElementById(`view-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tab);
+
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    const active = btn.id === `tab-${tab}`;
+                    btn.classList.toggle('bg-pink-500', active);
+                    btn.classList.toggle('text-white', active);
+                    btn.classList.toggle('bg-white', !active);
+                    btn.classList.toggle('text-pink-600', !active);
+                }
+            });
+
+            if (tab === 'overview') renderOverviewTables();
+            if (tab === 'quiz') updateQuizModeCounts();
+        }
+
+        function openUnfamiliarReview() {
+            switchTab('quiz');
+            selectQuizMode('unfamiliar');
+        }
+
+        // 進度統計與儲存
+        function saveMastered() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            const total = HANGUL_DATA.length;
+            const mastered = masteredSet.size;
+            const unfamiliar = total - mastered;
+            const pct = Math.round((mastered / total) * 100);
+
+            const bar = document.getElementById('global-progress-bar');
+            const text = document.getElementById('global-progress-text');
+            if (bar) bar.style.width = `${pct}%`;
+            if (text) text.textContent = `${mastered} / ${total} 已學會`;
+
+            const statM = document.getElementById('stat-mastered');
+            const statU = document.getElementById('stat-unfamiliar');
+            if (statM) statM.textContent = `${mastered} 個`;
+            if (statU) statU.textContent = `${unfamiliar} 個`;
+        }
+
+        // 40音總覽渲染
+        function renderOverviewTables() {
+            const container = document.getElementById('overview-tables');
+            if (!container) return;
+
+            const categories = ['基本母音', '複合母音', '基本子音', '雙子音'];
+            container.innerHTML = categories.map(cat => {
+                const items = HANGUL_DATA.filter(d => d.type === cat);
+                const cards = items.map(item => {
+                    const isMastered = masteredSet.has(item.char);
+                    const badgeClass = isMastered
+                        ? 'bg-green-100 text-green-700 border-green-300'
+                        : 'bg-purple-100 text-purple-700 border-purple-200';
+                    const badgeText = isMastered ? '✓ 學會了' : '? 還不熟';
+                    return `
+                        <button type="button" onclick="openCharDetail('${item.char}')"
+                            class="y2k-btn bg-white hover:bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 text-center flex flex-col items-center justify-between gap-1">
+                            <span class="font-korean text-3xl sm:text-4xl text-pink-600">${item.char}</span>
+                            <span class="text-xs font-bold text-purple-700">${item.roman}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${badgeText}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-purple-700 mb-2.5">${cat} (${items.length})</h3>
+                        <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5">
+                            ${cards}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 學習頁面
+        function openCharDetail(char) {
+            const idx = HANGUL_DATA.findIndex(d => d.char === char);
+            currentCharIndex = idx >= 0 ? idx : 0;
+            renderLearnPage();
+            switchTab('learn');
+        }
+
+        function navigateChar(delta) {
+            const total = HANGUL_DATA.length;
+            currentCharIndex = (currentCharIndex + delta + total) % total;
+            renderLearnPage();
+        }
+
+        function renderLearnPage() {
+            const item = HANGUL_DATA[currentCharIndex];
+            if (!item) return;
+
+            document.getElementById('learn-category').textContent = item.type;
+            document.getElementById('learn-char').textContent = item.char;
+            document.getElementById('learn-roman').textContent = item.roman;
+            document.getElementById('learn-zhuyin').textContent = item.zhuyin;
+            document.getElementById('learn-tip').textContent = item.tip;
+            document.getElementById('learn-index-text').textContent = `${currentCharIndex + 1} / ${HANGUL_DATA.length}`;
+
+            const isMastered = masteredSet.has(item.char);
+            const badge = document.getElementById('learn-status-badge');
+            badge.textContent = isMastered ? '目前狀態：學會了' : '目前狀態：還不熟';
+            badge.className = isMastered
+                ? 'text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-700'
+                : 'text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700';
+
+            const wordsEl = document.getElementById('learn-words');
+            wordsEl.innerHTML = item.words.map(w => `
+                <div class="bg-white border-2 border-pink-100 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-korean text-xl text-pink-600">${w.k}</div>
+                        <div class="text-xs text-purple-500 font-bold">${w.r} · <span class="text-gray-600 font-normal">${w.m}</span></div>
+                    </div>
+                    <button type="button" onclick="speakKorean('${w.k.replace(/'/g, "\\'")}')"
+                        class="y2k-btn bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">
+                        🔊
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function markCurrentChar(status) {
+            const item = HANGUL_DATA[currentCharIndex];
+            if (!item) return;
+            if (status === 'mastered') {
+                masteredSet.add(item.char);
+                showInfoModal(`太棒了！「${item.char}」已標記為學會了！`, '✅');
+            } else {
+                masteredSet.delete(item.char);
+                showInfoModal(`沒關係，「${item.char}」已放回還不熟清單，測驗時會加強練習！`, '💦');
+            }
+            saveMastered();
+            renderLearnPage();
+        }
+
+        // 韓文語音播放（Web Speech API + 備援）
+        function speakKorean(text) {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'ko-KR';
+                    utter.rate = 0.85;
+                    const voices = window.speechSynthesis.getVoices();
+                    const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+                    if (koVoice) utter.voice = koVoice;
+                    setTimeout(() => {
+                        try { window.speechSynthesis.speak(utter); } catch (_) {}
+                    }, 20);
+                }
+            } catch (_) {
+                // 忽略預覽沙盒限制
+            }
+        }
+
+        function speakCurrentChar() {
+            const item = HANGUL_DATA[currentCharIndex];
+            if (!item) return;
+            speakKorean(getCharPronunciationText(item.char));
+        }
+
+        // 自訂 Modal
+        function showInfoModal(message, icon = '💖') {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal-buttons').innerHTML = `
+                <button onclick="closeModal()" class="y2k-btn bg-pink-500 text-white text-xs font-bold px-5 py-2 rounded-xl border border-white">
+                    知道了！
+                </button>
+            `;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function showResetConfirm() {
+            document.getElementById('modal-icon').textContent = '⚠️';
+            document.getElementById('modal-message').textContent = '確定要清除所有「學會了」的學習紀錄嗎？';
+            document.getElementById('modal-buttons').innerHTML = `
+                <button onclick="confirmResetProgress()" class="y2k-btn bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-xl border border-white">
+                    確定重置
+                </button>
+                <button onclick="closeModal()" class="y2k-btn bg-gray-200 text-gray-700 text-xs font-bold px-4 py-2 rounded-xl">
+                    取消
+                </button>
+            `;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function confirmResetProgress() {
+            masteredSet.clear();
+            saveMastered();
+            closeModal();
+            showInfoModal('學習紀錄已全部重置！', '✨');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // 閃卡測驗邏輯
+        function updateQuizModeCounts() {
+            const unfamiliarCount = HANGUL_DATA.length - masteredSet.size;
+            const masteredCount = masteredSet.size;
+            document.getElementById('mode-count-unfamiliar').textContent = `${unfamiliarCount} 題可用`;
+            document.getElementById('mode-count-mastered').textContent = `${masteredCount} 題可用`;
+        }
+
+        function selectQuizMode(mode) {
+            quizMode = mode;
+            const map = {
+                unfamiliar: 'mode-unfamiliar',
+                mastered: 'mode-mastered',
+                all: 'mode-all'
+            };
+            Object.entries(map).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const active = k === mode;
+                el.classList.toggle('ring-4', active);
+                el.classList.toggle('ring-pink-300', active);
+            });
+        }
+
+        function setQuizCount(n) {
+            document.getElementById('quiz-count-input').value = n;
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatTimer(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startQuiz() {
+            const errEl = document.getElementById('quiz-setup-error');
+            errEl.classList.add('hidden');
+
+            let pool = HANGUL_DATA;
+            if (quizMode === 'unfamiliar') {
+                pool = HANGUL_DATA.filter(d => !masteredSet.has(d.char));
+            } else if (quizMode === 'mastered') {
+                pool = HANGUL_DATA.filter(d => masteredSet.has(d.char));
+            }
+
+            if (pool.length === 0) {
+                errEl.textContent = '這個模式目前沒有可用的字母，請改選其他模式！';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const rawCount = parseInt(document.getElementById('quiz-count-input').value, 10) || 5;
+            const count = Math.max(1, Math.min(pool.length, rawCount));
+
+            quizQueue = shuffleArray(pool).slice(0, count);
+            quizTotalCount = quizQueue.length;
+            quizCompletedSet = new Set();
+            quizTestedSet = new Set(quizQueue.map(d => d.char));
+            quizSeconds = 0;
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            clearInterval(quizTimerInterval);
+            document.getElementById('quiz-timer').textContent = '00:00';
+            quizTimerInterval = setInterval(() => {
+                quizSeconds += 1;
+                document.getElementById('quiz-timer').textContent = formatTimer(quizSeconds);
+            }, 1000);
+
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (quizQueue.length === 0) {
+                finishQuiz();
+                return;
+            }
+
+            isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('is-flipped');
+
+            const item = quizQueue[0];
+            const sampleWord = item.words[0] || { k: item.char, m: '' };
+
+            document.getElementById('fc-front-char').textContent = item.char;
+            document.getElementById('fc-front-word').textContent = sampleWord.k;
+            document.getElementById('fc-front-meaning').textContent = sampleWord.m;
+
+            document.getElementById('fc-back-char').textContent = item.char;
+            document.getElementById('fc-back-roman').textContent = item.roman;
+            document.getElementById('fc-back-zhuyin').textContent = item.zhuyin;
+            document.getElementById('fc-back-tip').textContent = item.tip;
+
+            document.getElementById('quiz-done-count').textContent = quizCompletedSet.size;
+            document.getElementById('quiz-total-count').textContent = quizTotalCount;
+            document.getElementById('quiz-queue-count').textContent = quizQueue.length;
+        }
+
+        function flipFlashcard() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('is-flipped', isCardFlipped);
+        }
+
+        function speakCurrentQuizChar() {
+            if (!quizQueue || quizQueue.length === 0) return;
+            speakKorean(getCharPronunciationText(quizQueue[0].char));
+        }
+
+        function answerFlashcard(isCorrect) {
+            if (quizQueue.length === 0) return;
+            const current = quizQueue.shift();
+            if (isCorrect) {
+                quizCompletedSet.add(current.char);
+            } else {
+                quizQueue.push(current);
+            }
+            renderFlashcard();
+        }
+
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('res-total-count').textContent = `${quizTotalCount} 題`;
+            document.getElementById('res-time').textContent = formatTimer(quizSeconds);
+
+            const items = HANGUL_DATA.filter(d => quizTestedSet.has(d.char));
+            document.getElementById('res-chars-grid').innerHTML = items.map(d => `
+                <button type="button" onclick="openCharDetail('${d.char}')"
+                    class="bg-white border-2 border-pink-200 hover:bg-pink-50 rounded-xl p-2 text-center">
+                    <div class="font-korean text-2xl text-pink-600">${d.char}</div>
+                    <div class="text-[11px] font-bold text-purple-600">${d.roman} · ${d.zhuyin}</div>
+                </button>
+            `).join('');
+        }
+
+        function quitQuiz() {
+            clearInterval(quizTimerInterval);
+            resetQuizToSetup();
+        }
+
+        function resetQuizToSetup() {
+            clearInterval(quizTimerInterval);
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+            updateQuizModeCounts();
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            loadNickname();
+            updateProgressUI();
+            renderOverviewTables();
+            selectQuizMode('all');
+            updateQuizModeCounts();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
